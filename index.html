@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfinikMark | 360° Financial Solutions</title>
+  <meta name="description" content="InfinikMark — 360° Financial Solutions by Kuldeep Singh, in tie-up with PNB MetLife India Insurance Co. Ltd. Family Protection, Child Education, Long-Term Savings, Retirement Planning, and Motor Insurance (2, 3 & 4 Wheeler) in Malad East, Mumbai." />
+
+  <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B1F3A',
+              light: '#132E54',
+              dark: '#071426',
+            },
+            gold: {
+              DEFAULT: '#C9A227',
+              light: '#E3C152',
+              soft: '#FBF6E6',
+            },
+            emeraldAccent: {
+              DEFAULT: '#0F766E',
+              light: '#14B8A6',
+              soft: '#F0FDFA',
+            },
+            slateBg: '#F8FAFC',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(11, 31, 58, 0.08)',
+            cardHover: '0 20px 40px -12px rgba(11, 31, 58, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+    /* Custom range slider styling for the 360° Financial Estimator */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0B1F3A;
+      border: 3px solid #C9A227;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.3);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0B1F3A;
+      border: 3px solid #C9A227;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.3);
+    }
+    /* Smooth FAQ accordion chevron rotation */
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    /* Subtle view transition */
+    .page-view {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-navy flex flex-col min-h-screen">
+
+  <!-- ==================== GLOBAL STICKY NAVIGATION BAR ==================== -->
+<header class="sticky top-0 z-50 mt-6 bg-white/95 backdrop-blur-md border-y border-slate-200/80 shadow-sm">  
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Tagline -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 group text-left focus:outline-none">
+           <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+             
+<a href="#" class="flex items-center">
+  <img src="logo.png" alt="InfinikMark" class="h-20 w-auto object-contain">
+</a>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Main Navigation">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link hover:text-navy transition-colors py-1">Home</button>
+          <button type="button" data-nav="services" onclick="navigateTo('home', { section: 'services' })" class="nav-link hover:text-navy transition-colors py-1">Services</button>
+          <button type="button" data-nav="estimator" onclick="navigateTo('home', { section: 'estimator' })" class="nav-link hover:text-navy transition-colors py-1">Estimator</button>
+          <button type="button" data-nav="process" onclick="navigateTo('home', { section: 'process' })" class="nav-link hover:text-navy transition-colors py-1">Process</button>
+          <button type="button" data-nav="about" onclick="navigateTo('home', { section: 'about' })" class="nav-link hover:text-navy transition-colors py-1">About</button>
+          <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-link hover:text-navy transition-colors py-1">Contact</button>
+        </nav>
+
+        <!-- Desktop Gold CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="navigateTo('contact', { section: 'booking-form' })" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gold text-navy text-sm font-bold hover:bg-gold-light transition-all shadow-md hover:shadow-lg">
+            Book Free Review
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl text-navy hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-gold">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu(true);" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">Home</button>
+      <button type="button" onclick="navigateTo('home', { section: 'services' }); toggleMobileMenu(true);" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">Services (4 Pillars + Motor)</button>
+      <button type="button" onclick="navigateTo('home', { section: 'estimator' }); toggleMobileMenu(true);" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">360° Estimator</button>
+      <button type="button" onclick="navigateTo('home', { section: 'process' }); toggleMobileMenu(true);" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">Advisory Process</button>
+      <button type="button" onclick="navigateTo('home', { section: 'about' }); toggleMobileMenu(true);" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">About InfinikMark</button>
+      <button type="button" onclick="navigateTo('contact'); toggleMobileMenu(true);" class="w-full text-left block px-4 py-3 rounded-xl text-base font-semibold text-navy bg-gold-soft">Contact Us</button>
+      <div class="pt-2">
+        <button type="button" onclick="navigateTo('contact', { section: 'booking-form' }); toggleMobileMenu(true);" class="w-full text-center px-5 py-3.5 rounded-xl bg-gold text-navy font-bold hover:bg-gold-light transition-colors shadow-sm">
+          Book Free 360° Review
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+  <main class="flex-grow">
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 1: MAIN WEBSITE (HOME VIEW)                                       -->
+    <!-- ====================================================================== -->
+    <div id="view-home" class="page-view">
+
+      <!-- 1. HERO SECTION -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-navy via-navy-light to-navy-dark text-white pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emeraldAccent/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Copy -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-semibold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                InfinikMark &bull; 360° Financial Solutions
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold leading-tight tracking-tight text-white">
+                Protect Your Family Today. <span class="text-gold-light">Secure Every Milestone Tomorrow.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                End-to-end wealth and protection planning for Indian families—covering family protection, child education, disciplined long-term savings, retirement readiness, and motor insurance for 2, 3 &amp; 4 wheelers.
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                <button type="button" onclick="navigateTo('contact', { section: 'booking-form' })" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gold text-navy font-bold text-base hover:bg-gold-light transition-all shadow-lg hover:shadow-xl">
+                  Book Free 360° Review
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+                <button type="button" onclick="scrollToSection('services')" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-base hover:bg-white/20 transition-all">
+                  Explore Services
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Interactive 360° Protection Overview -->
+            <div class="lg:col-span-5">
+              <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl">
+                <div class="flex items-center justify-between mb-5">
+                  <div>
+                    <span class="text-xs uppercase tracking-widest text-gold-light font-semibold">Interactive 360° Protection Overview</span>
+                    <h2 class="text-xl font-heading font-bold text-white mt-0.5">4 Core Risks + Motor Cover</h2>
+                  </div>
+                  <div class="w-11 h-11 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-light font-heading font-bold text-sm">
+                    360°
+                  </div>
+                </div>
+
+                <!-- 5 Clickable Service Pills -->
+                <div class="grid grid-cols-2 gap-2.5 mb-5" role="tablist" aria-label="360 Protection Overview">
+                  <button type="button" data-shield="protection" class="shield-btn text-left p-3 rounded-2xl border transition-all bg-gold text-navy border-gold font-semibold shadow-md">
+                    <span class="block text-[11px] uppercase tracking-wider opacity-80">Pillar 01</span>
+                    <span class="block text-sm font-bold mt-0.5">Family Protection</span>
+                  </button>
+                  <button type="button" data-shield="education" class="shield-btn text-left p-3 rounded-2xl border transition-all bg-white/5 text-white border-white/15 hover:bg-white/15">
+                    <span class="block text-[11px] uppercase tracking-wider text-slate-300">Pillar 02</span>
+                    <span class="block text-sm font-bold mt-0.5">Child Education</span>
+                  </button>
+                  <button type="button" data-shield="savings" class="shield-btn text-left p-3 rounded-2xl border transition-all bg-white/5 text-white border-white/15 hover:bg-white/15">
+                    <span class="block text-[11px] uppercase tracking-wider text-slate-300">Pillar 03</span>
+                    <span class="block text-sm font-bold mt-0.5">Long-Term Savings</span>
+                  </button>
+                  <button type="button" data-shield="retirement" class="shield-btn text-left p-3 rounded-2xl border transition-all bg-white/5 text-white border-white/15 hover:bg-white/15">
+                    <span class="block text-[11px] uppercase tracking-wider text-slate-300">Pillar 04</span>
+                    <span class="block text-sm font-bold mt-0.5">Retirement Plan</span>
+                  </button>
+                  <button type="button" data-shield="motor" class="shield-btn col-span-2 text-left p-3 rounded-2xl border transition-all bg-white/5 text-white border-white/15 hover:bg-white/15 flex items-center justify-between">
+                    <div>
+                      <span class="block text-[11px] uppercase tracking-wider text-slate-300">General Insurance</span>
+                      <span class="block text-sm font-bold mt-0.5">Motor Insurance (2, 3 &amp; 4W)</span>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-gold-light">Bikes &bull; Auto &bull; Cars</span>
+                  </button>
+                </div>
+
+                <!-- Central Dynamic Insight Card -->
+                <div class="bg-navy-dark/85 border border-white/10 rounded-2xl p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span id="shieldRiskTag" class="text-xs font-bold uppercase tracking-wider text-gold-light">Key Risk</span>
+                    <span class="text-[11px] text-slate-400">Tap any service</span>
+                  </div>
+                  <p id="shieldRiskText" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                    Sudden loss of income or financial shock leaving dependents vulnerable.
+                  </p>
+                  <div class="border-t border-white/10 pt-3">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-emeraldAccent-light mb-1">InfinikMark Solution</span>
+                    <p id="shieldSolutionText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      Term and life protection safety net covering lifestyle, loans, and daily expenses.
+                    </p>
+                  </div>
+                  <div class="pt-1">
+                    <button id="shieldActionBtn" type="button" onclick="navigateTo('contact', { goal: 'Family Protection', section: 'booking-form' })" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-light hover:text-white transition-colors">
+                      <span id="shieldCtaText">Plan Family Protection</span>
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST STRIP BELOW HERO -->
+      <div class="bg-white border-b border-slate-200/80 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-navy">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-gold"></span> Customized Goal Mapping
+            </span>
+            <span class="text-slate-300 hidden sm:inline">&bull;</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span> Transparent Advisory
+            </span>
+            <span class="text-slate-300 hidden sm:inline">&bull;</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-gold"></span> Life &amp; Wealth Solutions with PNB MetLife India
+            </span>
+            <span class="text-slate-300 hidden sm:inline">&bull;</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span> 2, 3 &amp; 4 Wheeler Motor Coverage
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SERVICES SECTION — THE 4 CORE FINANCIAL PILLARS + MOTOR INSURANCE -->
+      <section id="services" class="py-20 lg:py-24 bg-slateBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-soft text-navy text-xs font-bold uppercase tracking-widest mb-3">
+              The 4 Core Financial Pillars
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-bold text-navy">
+              Complete Protection Across Every Stage of Life
+            </h2>
+            <p class="mt-4 text-slate-600 text-base sm:text-lg">
+              Most families plan finances in pieces and leave critical gaps uncovered. InfinikMark builds a unified 360° roadmap around four essential pillars.
+            </p>
+          </div>
+
+          <!-- 2x2 Responsive Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Pillar 1: Family Protection -->
+            <article class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pillar 01</span>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-navy mb-3">Family Protection</h3>
+                <div class="bg-amber-50 border-l-4 border-gold rounded-r-xl p-3.5 mb-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-navy mb-1">Key Risk</p>
+                  <p class="text-sm text-slate-700">Sudden loss of income or financial shock leaving dependents vulnerable.</p>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Term and life protection safety net covering your family's lifestyle, outstanding home loans, and daily household expenses—no matter what life brings.
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('contact', { goal: 'Family Protection', section: 'booking-form' })" class="w-full py-3.5 px-6 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition-colors flex items-center justify-center gap-2">
+                Calculate Your Cover
+                <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </article>
+
+            <!-- Pillar 2: Child Education -->
+            <article class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-emeraldAccent text-white flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0119 15.5c0 1.657-3.134 3-7 3s-7-1.343-7-3c0-1.766.3-3.457.84-4.922L12 14z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pillar 02</span>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-navy mb-3">Child Education</h3>
+                <div class="bg-emeraldAccent-soft border-l-4 border-emeraldAccent rounded-r-xl p-3.5 mb-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emeraldAccent mb-1">Key Risk</p>
+                  <p class="text-sm text-slate-700">Rising domestic and global education inflation derailing career dreams.</p>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Structured, goal-linked education funds timed to mature right when school, college, or overseas higher education fees are due.
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('contact', { goal: 'Child Education', section: 'booking-form' })" class="w-full py-3.5 px-6 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition-colors flex items-center justify-center gap-2">
+                Plan Education Fund
+                <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </article>
+
+            <!-- Pillar 3: Long-Term Savings -->
+            <article class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-gold-soft text-gold border border-gold/40 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pillar 03</span>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-navy mb-3">Long-Term Savings</h3>
+                <div class="bg-amber-50 border-l-4 border-gold rounded-r-xl p-3.5 mb-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-navy mb-1">Key Risk</p>
+                  <p class="text-sm text-slate-700">Idle savings losing value to inflation or unplanned spending.</p>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Disciplined, tax-efficient wealth creation designed for major life milestones like home purchase, business expansion, or family legacy.
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('contact', { goal: 'Long-Term Savings', section: 'booking-form' })" class="w-full py-3.5 px-6 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition-colors flex items-center justify-center gap-2">
+                Start Saving Smart
+                <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </article>
+
+            <!-- Pillar 4: Retirement Plan -->
+            <article class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-14 h-14 rounded-2xl bg-navy-light text-gold-light flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pillar 04</span>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-navy mb-3">Retirement Plan</h3>
+                <div class="bg-emeraldAccent-soft border-l-4 border-emeraldAccent rounded-r-xl p-3.5 mb-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emeraldAccent mb-1">Key Risk</p>
+                  <p class="text-sm text-slate-700">Outliving savings or depending on others during non-earning years.</p>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Predictable post-retirement income streams to preserve your financial independence, dignity, and lifestyle well into your golden years.
+                </p>
+              </div>
+              <button type="button" onclick="navigateTo('contact', { goal: 'Retirement Plan', section: 'booking-form' })" class="w-full py-3.5 px-6 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition-colors flex items-center justify-center gap-2">
+                Plan Your Retirement
+                <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </article>
+
+          </div>
+
+          <!-- Featured Full-Width Service Card: Motor Insurance (2, 3 & 4 Wheeler) -->
+          <article class="mt-8 bg-gradient-to-br from-navy via-navy-light to-navy-dark text-white rounded-3xl p-7 sm:p-9 border border-gold/30 shadow-xl relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gold/15 blur-3xl"></div>
+            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gold text-navy flex items-center justify-center shadow-md shrink-0">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-light">General Insurance &bull; Pillar 05</span>
+                    <h3 class="text-2xl sm:text-3xl font-heading font-bold text-white">Motor Insurance (2, 3 &amp; 4 Wheeler)</h3>
+                  </div>
+                </div>
+
+                <!-- Vehicle Badges -->
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-gold-light">
+                    2-Wheeler (Bikes &amp; Scooters)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-gold-light">
+                    3-Wheeler (Auto &amp; Commercial)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-gold-light">
+                    4-Wheeler (Private &amp; Commercial Cars)
+                  </span>
+                </div>
+
+                <!-- Concise Coverage Highlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200">
+                  <div class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-gold shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span><strong>Mandatory Third-Party Liability</strong> &amp; legal compliance</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-gold shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span><strong>Own Damage Cover</strong> against accident, fire &amp; theft</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-gold shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span><strong>Owner-Driver Personal Accident</strong> &amp; Occupant/Pillion cover</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-gold shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span><strong>Popular Add-Ons:</strong> Zero Depreciation, Roadside Assistance &amp; NCB Protection</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 flex flex-col justify-center gap-3 bg-white/10 border border-white/15 rounded-2xl p-5">
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Hassle-free policy renewals, new vehicle coverage, and quick claim assistance for all your personal and commercial vehicles.
+                </p>
+                <button type="button" onclick="navigateTo('contact', { goal: 'Motor Insurance (2, 3 & 4 Wheeler)', section: 'booking-form' })" class="w-full py-3.5 px-6 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-light transition-colors flex items-center justify-center gap-2 shadow-lg">
+                  Get Motor Insurance Quote
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE 360° FINANCIAL ESTIMATOR -->
+      <section id="estimator" class="py-20 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-emeraldAccent-soft text-emeraldAccent text-xs font-bold uppercase tracking-widest mb-3">
+              Interactive 360° Financial Estimator
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-bold text-navy">
+              Estimate Your Goals in Indian Rupees
+            </h2>
+            <p class="mt-3 text-slate-600 text-base sm:text-lg">
+              Adjust the sliders to explore indicative numbers in ₹ Lakhs &amp; ₹ Crores, then send them directly to our advisory desk.
+            </p>
+          </div>
+
+          <div class="bg-slateBg rounded-3xl border border-slate-200 shadow-card overflow-hidden">
+            <!-- 3 Interactive Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 bg-navy p-2 gap-2" role="tablist">
+              <button type="button" data-tab="tab-protection" class="calc-tab py-3.5 px-4 rounded-2xl text-sm font-semibold transition-all bg-gold text-navy shadow-md">
+                1. Family Protection Cover
+              </button>
+              <button type="button" data-tab="tab-education" class="calc-tab py-3.5 px-4 rounded-2xl text-sm font-semibold transition-all text-slate-200 hover:bg-white/10">
+                2. Child Education Corpus
+              </button>
+              <button type="button" data-tab="tab-savings" class="calc-tab py-3.5 px-4 rounded-2xl text-sm font-semibold transition-all text-slate-200 hover:bg-white/10">
+                3. Retirement &amp; Long-Term Savings
+              </button>
+            </div>
+
+            <div class="p-6 sm:p-8 lg:p-10">
+              <!-- TAB 1: Family Protection Cover -->
+              <div id="tab-protection" class="calc-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="protIncome" class="text-sm font-semibold text-navy">Annual Income (₹ Lakhs)</label>
+                      <span id="protIncomeVal" class="text-base font-bold text-emeraldAccent">₹15 Lakhs</span>
+                    </div>
+                    <input id="protIncome" type="range" min="3" max="100" step="1" value="15" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>₹3 Lakhs</span><span>₹1 Cr</span></div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="protLoans" class="text-sm font-semibold text-navy">Existing Loans &amp; Liabilities (₹ Lakhs)</label>
+                      <span id="protLoansVal" class="text-base font-bold text-emeraldAccent">₹35 Lakhs</span>
+                    </div>
+                    <input id="protLoans" type="range" min="0" max="200" step="5" value="35" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>₹0</span><span>₹2 Cr</span></div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="protDependents" class="text-sm font-semibold text-navy">Number of Financial Dependents</label>
+                      <span id="protDependentsVal" class="text-base font-bold text-emeraldAccent">3 Dependents</span>
+                    </div>
+                    <input id="protDependents" type="range" min="1" max="6" step="1" value="3" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>1</span><span>6+</span></div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl space-y-5">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-gold-light font-semibold">Recommended Indicative Life Cover Range</span>
+                    <div id="protRangeOut" class="text-2xl sm:text-3xl font-heading font-extrabold text-white mt-1.5">₹1.85 Cr – ₹2.60 Cr</div>
+                  </div>
+                  <div class="border-t border-white/15 pt-4 text-xs text-slate-300 leading-relaxed">
+                    Based on standard 10x–15x income replacement adjusted for dependents plus full liability coverage.
+                  </div>
+                  <button type="button" onclick="discussEstimator('protection')" class="w-full py-3.5 px-5 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-light transition-colors">
+                    Discuss These Numbers With Us
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 2: Child Education Corpus -->
+              <div id="tab-education" class="calc-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <div class="flex justify-between items-center mb-2">
+                        <label for="eduChildAge" class="text-sm font-semibold text-navy">Child's Current Age</label>
+                        <span id="eduChildAgeVal" class="text-sm font-bold text-emeraldAccent">6 Yrs</span>
+                      </div>
+                      <input id="eduChildAge" type="range" min="0" max="15" step="1" value="6" class="w-full" />
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between items-center mb-2">
+                        <label for="eduTargetAge" class="text-sm font-semibold text-navy">Target Education Age</label>
+                        <span id="eduTargetAgeVal" class="text-sm font-bold text-emeraldAccent">18 Yrs</span>
+                      </div>
+                      <input id="eduTargetAge" type="range" min="16" max="24" step="1" value="18" class="w-full" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="eduCost" class="text-sm font-semibold text-navy">Current Course Cost (₹ Lakhs)</label>
+                      <span id="eduCostVal" class="text-base font-bold text-emeraldAccent">₹20 Lakhs</span>
+                    </div>
+                    <input id="eduCost" type="range" min="5" max="150" step="1" value="20" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>₹5 Lakhs</span><span>₹1.5 Cr</span></div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="eduInflation" class="text-sm font-semibold text-navy">Expected Education Inflation (%)</label>
+                      <span id="eduInflationVal" class="text-base font-bold text-emeraldAccent">8% p.a.</span>
+                    </div>
+                    <input id="eduInflation" type="range" min="5" max="12" step="0.5" value="8" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>5%</span><span>12%</span></div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl space-y-5">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-gold-light font-semibold">Projected Future Education Cost (<span id="eduHorizonLbl">12</span> Yrs)</span>
+                    <div id="eduFutureOut" class="text-3xl font-heading font-extrabold text-gold-light mt-1">₹50.36 Lakhs</div>
+                  </div>
+                  <div class="border-t border-white/15 pt-4">
+                    <span class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Indicative Monthly Savings (@10% p.a.)</span>
+                    <div id="eduSipOut" class="text-2xl font-heading font-bold text-white mt-1">₹18,200 / mo</div>
+                  </div>
+                  <button type="button" onclick="discussEstimator('education')" class="w-full py-3.5 px-5 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-light transition-colors">
+                    Discuss These Numbers With Us
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 3: Retirement & Long-Term Savings -->
+              <div id="tab-savings" class="calc-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="savMonthly" class="text-sm font-semibold text-navy">Monthly Investment (₹)</label>
+                      <span id="savMonthlyVal" class="text-base font-bold text-emeraldAccent">₹25,000 / mo</span>
+                    </div>
+                    <input id="savMonthly" type="range" min="2000" max="200000" step="1000" value="25000" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>₹2,000</span><span>₹2,00,000</span></div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="savYears" class="text-sm font-semibold text-navy">Investment Horizon (Years)</label>
+                      <span id="savYearsVal" class="text-base font-bold text-emeraldAccent">20 Years</span>
+                    </div>
+                    <input id="savYears" type="range" min="5" max="35" step="1" value="20" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>5 Yrs</span><span>35 Yrs</span></div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label for="savReturn" class="text-sm font-semibold text-navy">Expected Annual Return (%)</label>
+                      <span id="savReturnVal" class="text-base font-bold text-emeraldAccent">10% p.a.</span>
+                    </div>
+                    <input id="savReturn" type="range" min="6" max="15" step="0.5" value="10" class="w-full" />
+                    <div class="flex justify-between text-xs text-slate-400 mt-1"><span>6%</span><span>15%</span></div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl space-y-4">
+                  <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span class="block text-[11px] uppercase tracking-wider text-slate-300">Total Invested</span>
+                      <span id="savInvestedOut" class="font-heading font-bold text-white text-base">₹60 Lakhs</span>
+                    </div>
+                    <div>
+                      <span class="block text-[11px] uppercase tracking-wider text-slate-300">Est. Wealth Gained</span>
+                      <span id="savGainOut" class="font-heading font-bold text-emeraldAccent-light text-base">₹1.30 Cr</span>
+                    </div>
+                  </div>
+                  <div class="border-t border-white/15 pt-4">
+                    <span class="text-xs uppercase tracking-wider text-gold-light font-semibold">Projected Corpus</span>
+                    <div id="savCorpusOut" class="text-3xl font-heading font-extrabold text-gold-light mt-1">₹1.90 Cr</div>
+                  </div>
+                  <button type="button" onclick="discussEstimator('savings')" class="w-full py-3.5 px-5 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-light transition-colors">
+                    Discuss These Numbers With Us
+                  </button>
+                </div>
+              </div>
+
+              <!-- Illustrative Note -->
+              <p class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 text-center">
+                *Note: All figures shown above are illustrative estimates for financial planning discussions only and do not represent guaranteed returns. Actual plan benefits depend on product selection, underwriting, and prevailing market/tax conditions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. THE 360° ADVISORY PROCESS (3 STEPS) -->
+      <section id="process" class="py-20 lg:py-24 bg-slateBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-soft text-navy text-xs font-bold uppercase tracking-widest mb-3">
+              The 360° Advisory Process
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-bold text-navy">
+              How We Build Your Financial Roadmap
+            </h2>
+            <p class="mt-3 text-slate-600 text-base sm:text-lg">
+              Three clear, jargon-free steps from your first call to ongoing annual portfolio care.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card">
+              <div class="w-12 h-12 rounded-2xl bg-navy text-gold font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-md">01</div>
+              <h3 class="text-xl font-heading font-bold text-navy mb-3">15-Minute Discovery Call</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Assess your current income, liabilities, family stage, and identify critical gaps across all 4 core financial risks.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card">
+              <div class="w-12 h-12 rounded-2xl bg-emeraldAccent text-white font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-md">02</div>
+              <h3 class="text-xl font-heading font-bold text-navy mb-3">Custom 360° Blueprint</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Receive a clear, jargon-free roadmap mapping exact protection coverage and goal-linked savings milestones.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card">
+              <div class="w-12 h-12 rounded-2xl bg-gold text-navy font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-md">03</div>
+              <h3 class="text-xl font-heading font-bold text-navy mb-3">Execution &amp; Annual Review</h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Seamless onboarding, policy/plan setup, and yearly reviews as your income, family needs, and life goals evolve.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ABOUT INFINIKMARK SECTION -->
+      <section id="about" class="py-20 lg:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Advisor Profile Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-gradient-to-br from-navy to-navy-light rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="pointer-events-none absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-gold/20 blur-2xl"></div>
+                <div class="flex items-center gap-4 mb-6">
+                  <div class="w-16 h-16 rounded-2xl bg-gold text-navy font-heading font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
+                    KS
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-heading font-bold text-white">Kuldeep Singh</h3>
+                    <p class="text-sm text-gold-light font-medium">Founder &amp; Wealth Advisor</p>
+                    <p class="text-xs text-slate-300 mt-0.5">Malad East, Mumbai</p>
+                  </div>
+                </div>
+                <blockquote class="text-sm sm:text-base text-slate-200 italic leading-relaxed border-l-2 border-gold pl-4 mb-6">
+                  "Financial security is never about buying isolated products—it's about having a 360° plan that protects your family today and funds every milestone tomorrow."
+                </blockquote>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-gold-light">
+                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  In Tie-Up With PNB MetLife India Insurance Co. Ltd.
+                </div>
+              </div>
+            </div>
+
+            <!-- About Copy & CTA Banner -->
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-gold-soft text-navy text-xs font-bold uppercase tracking-widest">
+                About InfinikMark
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-heading font-bold text-navy leading-tight">
+                Holistic 360° Planning Around Your Family's Real Risks
+              </h2>
+              <p class="text-slate-600 text-base leading-relaxed">
+                Founded by <strong>Kuldeep Singh</strong> in Mumbai, <strong>InfinikMark (360° Financial Solutions)</strong> helps Indian families move beyond fragmented financial decisions. We start with your family's real-life risks—not a product pitch.
+              </p>
+              <p class="text-slate-600 text-base leading-relaxed">
+                In association with <strong>PNB MetLife India Insurance Co. Ltd.</strong>, we bring structured, transparent guidance across Family Protection, Child Education, Long-Term Savings, and Retirement Planning—alongside general <strong>Motor Insurance solutions for 2, 3 &amp; 4 wheelers</strong> for complete everyday peace of mind.
+              </p>
+
+              <!-- CTA Banner -->
+              <div class="mt-6 p-6 rounded-2xl bg-slateBg border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h4 class="font-heading font-bold text-navy text-base">Ready for your complimentary 360° checkup?</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Book a 15-minute review or message us directly on WhatsApp.</p>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                  <button type="button" onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors">
+                    Contact Page
+                  </button>
+                  <a href="https://wa.me/917021682136?text=Hi%20Kuldeep%2C%20I%20visited%20the%20InfinikMark%20website%20and%20would%20like%20to%20book%20a%20Free%20360%C2%B0%20Financial%20Review." target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1EBE5D] transition-colors">
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 2: DEDICATED CONTACT PAGE (CONTACT VIEW)                          -->
+    <!-- ====================================================================== -->
+    <div id="view-contact" class="page-view hidden">
+
+      <!-- 1. CONTACT HERO BANNER -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-navy via-navy-light to-navy-dark text-white pt-14 pb-20 lg:pt-20 lg:pb-24">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emeraldAccent/20 blur-3xl"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-semibold tracking-wide mb-5">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            InfinikMark &bull; Malad East, Mumbai
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold tracking-tight text-white">
+            Let's Build Your <span class="text-gold-light">360° Financial Plan</span>
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto">
+            Connect with Kuldeep Singh for a complimentary 15-minute financial review—by phone, WhatsApp, email, or in person at our Malad East office.
+          </p>
+
+          <!-- Quick Action Pills -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="tel:+917021682136" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gold text-navy font-bold text-sm hover:bg-gold-light transition-all shadow-lg">
+              Call Now (+91 70216 82136)
+            </a>
+            <a href="https://wa.me/917021682136?text=Hi%20Kuldeep%2C%20I%20visited%20the%20InfinikMark%20website%20and%20would%20like%20to%20book%20a%20Free%20360%C2%B0%20Financial%20Review." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white font-bold text-sm hover:bg-[#1EBE5D] transition-all shadow-lg">
+              WhatsApp
+            </a>
+            <a href="mailto:infinikmark@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition-all">
+              Email Us
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Subway+Malad+East+Mumbai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition-all">
+              Get Directions
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DIRECT CONTACT CARDS (3-COLUMN GRID WITH ONE-CLICK COPY) -->
+      <section class="relative -mt-10 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Phone & WhatsApp Card -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-navy text-gold flex items-center justify-center mb-5 shadow-sm">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-heading font-bold text-navy">Phone &amp; WhatsApp</h2>
+              <p class="text-sm text-slate-500 mt-1">Direct line for consultations &amp; quick queries.</p>
+              <a href="tel:+917021682136 / 9022546202" class="inline-block mt-4 text-xl font-heading font-bold text-emeraldAccent hover:text-navy transition-colors">
+                +91 70216 82136 / 90225 46202
+              </a>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+              <a href="tel:+917021682136" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-navy/5 text-navy font-semibold text-xs hover:bg-navy/10 transition-colors">Call</a>
+              <a href="https://wa.me/917021682136" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-[#25D366]/10 text-[#128C7E] font-semibold text-xs hover:bg-[#25D366]/20 transition-colors">WhatsApp</a>
+              <button type="button" onclick="copyToClipboard('+91 70216 82136', 'Phone number copied!')" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-slate-100 text-navy font-semibold text-xs hover:bg-slate-200 transition-colors">Copy</button>
+            </div>
+          </div>
+
+          <!-- Email Card -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emeraldAccent text-white flex items-center justify-center mb-5 shadow-sm">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-heading font-bold text-navy">Email</h2>
+              <p class="text-sm text-slate-500 mt-1">Write to us with your goals or policy questions.</p>
+              <a href="mailto:infinikmark@gmail.com" class="inline-block mt-4 text-lg sm:text-xl font-heading font-bold text-emeraldAccent hover:text-navy transition-colors break-all">
+                infinikmark@gmail.com
+              </a>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+              <a href="mailto:infinikmark@gmail.com" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-navy/5 text-navy font-semibold text-xs hover:bg-navy/10 transition-colors">Send Email</a>
+              <button type="button" onclick="copyToClipboard('infinikmark@gmail.com', 'Email address copied!')" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-slate-100 text-navy font-semibold text-xs hover:bg-slate-200 transition-colors">Copy Email</button>
+            </div>
+          </div>
+
+          <!-- Office Address Card -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-gold-soft text-gold border border-gold/30 flex items-center justify-center mb-5 shadow-sm">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-heading font-bold text-navy">Office Address</h2>
+              <p class="text-sm text-slate-500 mt-1">In-person advisory meetings in Mumbai.</p>
+              <p class="mt-4 text-base font-heading font-semibold text-navy leading-snug"> Shop No-7, Urvashi Appartment, Manchubhai Road, Near Subway, Malad East, Mumbai(MH)-400097.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+              <a href="https://maps.app.goo.gl/1crfZ17iTukJ6pRQA" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-gold-soft text-navy font-semibold text-xs hover:bg-gold/25 transition-colors">Google Maps</a>
+              <button type="button" onclick="copyToClipboard('Shop No-7, Urvashi Appartment, Manchubhai Road, Near Subway, Malad East, Mumbai(MH)-400097', 'Office address copied!')" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-slate-100 text-navy font-semibold text-xs hover:bg-slate-200 transition-colors">Copy Address</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE CONSULTATION FORM & OFFICE INFO (2-COLUMN LAYOUT) -->
+      <section id="booking-form" class="py-10 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- Left Column: Consultation Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-card p-6 sm:p-9">
+            <div class="mb-7">
+              <span class="inline-block px-3 py-1 rounded-full bg-emeraldAccent-soft text-emeraldAccent text-xs font-bold uppercase tracking-widest mb-2.5">
+                Free 15-Minute Session
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">
+                Book Your Free 360° Financial Review
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-2">
+                Share your details below and we will prepare a tailored discussion around your family's priorities.
+              </p>
+            </div>
+
+            <form id="contactForm" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="fullName" class="block text-sm font-semibold text-navy mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                  <input id="fullName" name="fullName" type="text" required placeholder="e.g., Rahul Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all" />
+                  <p id="nameError" class="hidden text-xs text-red-600 mt-1">Please enter your full name.</p>
+                </div>
+
+                <div>
+                  <label for="mobileNumber" class="block text-sm font-semibold text-navy mb-1.5">10-Digit Mobile Number <span class="text-red-500">*</span></label>
+                  <input id="mobileNumber" name="mobileNumber" type="tel" maxlength="10" required placeholder="e.g., 9876543210" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all" />
+                  <p id="mobileError" class="hidden text-xs text-red-600 mt-1">Please enter a valid 10-digit Indian mobile number.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="emailAddress" class="block text-sm font-semibold text-navy mb-1.5">Email <span class="text-slate-400 font-normal">(Optional)</span></label>
+                  <input id="emailAddress" name="emailAddress" type="email" placeholder="e.g., rahul@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all" />
+                  <p id="emailError" class="hidden text-xs text-red-600 mt-1">Please enter a valid email address.</p>
+                </div>
+
+                <div>
+                  <label for="ageGroup" class="block text-sm font-semibold text-navy mb-1.5">Age Group <span class="text-red-500">*</span></label>
+                  <select id="ageGroup" name="ageGroup" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all">
+                    <option value="Under 30">Under 30</option>
+                    <option value="30–40" selected>30–40</option>
+                    <option value="41–50">41–50</option>
+                    <option value="50+">50+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="primaryGoal" class="block text-sm font-semibold text-navy mb-1.5">Primary Financial Goal <span class="text-red-500">*</span></label>
+                <select id="primaryGoal" name="primaryGoal" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all">
+                  <option value="Complete 360° Financial Review">Complete 360° Financial Review</option>
+                  <option value="Family Protection">Family Protection</option>
+                  <option value="Child Education">Child Education</option>
+                  <option value="Long-Term Savings">Long-Term Savings</option>
+                  <option value="Retirement Plan">Retirement Plan</option>
+                  <option value="Motor Insurance (2, 3 & 4 Wheeler)">Motor Insurance (2, 3 &amp; 4 Wheeler)</option>
+                </select>
+              </div>
+
+              <!-- Conditional Motor Insurance Details Block -->
+              <div id="motorDetailsBlock" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5 p-4 rounded-2xl bg-gold-soft/70 border border-gold/30">
+                <div>
+                  <label for="vehicleType" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Vehicle Type</label>
+                  <select id="vehicleType" name="vehicleType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">
+                    <option value="2-Wheeler (Bike / Scooter)">2-Wheeler (Bike / Scooter)</option>
+                    <option value="3-Wheeler (Auto / Commercial)">3-Wheeler (Auto / Commercial)</option>
+                    <option value="4-Wheeler (Private / Commercial Car)">4-Wheeler (Private / Commercial Car)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="motorRequirement" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Requirement</label>
+                  <select id="motorRequirement" name="motorRequirement" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">
+                    <option value="Policy Renewal">Policy Renewal</option>
+                    <option value="New Vehicle">New Vehicle</option>
+                    <option value="Own Damage & Add-ons">Own Damage &amp; Add-ons</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="notes" class="block text-sm font-semibold text-navy mb-1.5">Additional Notes / Estimator Summary</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Share any specific questions, preferred call timing, or numbers from the 360° Estimator..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-xl bg-navy text-white font-bold text-base hover:bg-navy-light transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                Confirm My Free 360° Review
+                <svg class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Instant Confirmation Summary Card -->
+            <div id="confirmationPanel" class="hidden space-y-6 py-2">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-emeraldAccent-soft border border-emeraldAccent/20">
+                <div class="w-11 h-11 rounded-full bg-emeraldAccent text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-heading font-bold text-navy">Your Request is Ready to Send!</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">
+                    Tap WhatsApp or Email below to send your pre-filled details straight to Kuldeep Singh.
+                  </p>
+                </div>
+              </div>
+
+              <div id="inquirySummary" class="bg-slateBg border border-slate-200 rounded-2xl p-5 text-sm space-y-2.5"></div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a id="waSubmitBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm transition-colors shadow-md">
+                  Send Directly on WhatsApp
+                </a>
+                <a id="emailSubmitBtn" href="#" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors shadow-md">
+                  Send via Email
+                </a>
+              </div>
+
+              <div class="text-center pt-1">
+                <button type="button" id="resetFormBtn" class="text-sm font-semibold text-slate-500 hover:text-navy underline underline-offset-4 transition-colors">
+                  Edit or Submit Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Embedded Map, Hours & What Happens Next -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
+              <div class="p-4 pb-0">
+                <div class="rounded-2xl overflow-hidden border border-slate-200 h-64 bg-slate-100">
+                  <iframe
+                    title="InfinikMark Office — Shop No-7, Urvashi Appartment, Manchubhai Road, Near Subway, Malad East, Mumbai(MH)-400097"
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3768.1109100467775!2d72.84983232532039!3d19.190357528817866!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b79b1b6e3887%3A0xba3656fe1b82c3e0!2sUrvashi%20Apartment!5e0!3m2!1sen!2sus!4v1796814352029!5m2!1sen!2sus"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-gold">Office Location</span>
+                  <h3 class="text-lg font-heading font-bold text-navy mt-0.5">Shop No-7, Urvashi Appartment, Manchubhai Road, Near Subway, Malad East, Mumbai(MH)-400097</h3>
+                </div>
+                <div class="p-4 rounded-2xl bg-slateBg border border-slate-200/80 space-y-2 text-sm">
+                  <div class="text-xs font-bold uppercase tracking-wider text-navy mb-1">Consultation Hours (IST)</div>
+                  <div class="flex justify-between text-slate-700">
+                    <span>Mon – Sat</span>
+                    <span class="font-semibold text-navy">11:00 AM – 6:00 PM IST</span>
+                  </div>
+                  <div class="flex justify-between text-slate-700">
+                    <span>Sunday</span>
+                    <span class="font-semibold text-emeraldAccent">By Prior Appointment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- What Happens Next 3-Point Reassurance Card -->
+            <div class="bg-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl">
+              <h3 class="text-lg font-heading font-bold text-white mb-4 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                What Happens Next?
+              </h3>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Quick Confirmation:</strong> We respond within business hours to lock in a convenient 15-minute slot.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>360° Gap Check:</strong> We review your 4 core risks—Family Protection, Education, Savings &amp; Retirement.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-light font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Zero-Pressure Blueprint:</strong> You receive clear, transparent recommendations tailored to your budget.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. EXPANDABLE FAQ ACCORDION (4 PRACTICAL FAQS) -->
+      <section class="py-16 lg:py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-soft text-navy text-xs font-bold uppercase tracking-widest mb-3">
+              Common Questions
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-navy">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="faq-item rounded-2xl border border-slate-200 bg-slateBg overflow-hidden" data-open="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-heading font-semibold text-navy text-sm sm:text-base focus:outline-none">
+                <span>Is the initial 15-minute 360° Financial Review free?</span>
+                <svg class="faq-chevron w-5 h-5 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="faq-content px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Yes, the initial 15-minute 360° Financial Review is completely complimentary and carries zero obligation. It helps you understand where your family stands across all four core financial risks.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-slateBg overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-heading font-semibold text-navy text-sm sm:text-base focus:outline-none">
+                <span>Do I need to visit the Malad East office or can we meet online?</span>
+                <svg class="faq-chevron w-5 h-5 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Both options are available. You are welcome to visit our office near Subway in Malad East, Mumbai, or connect conveniently from anywhere via Phone Call, WhatsApp, or Video Meeting.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-slateBg overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-heading font-semibold text-navy text-sm sm:text-base focus:outline-none">
+                <span>What should I keep ready for the call?</span>
+                <svg class="faq-chevron w-5 h-5 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                No formal documents are required for the first call. Simply having a rough idea of your monthly household expenses, existing loans, current life insurance cover, and target child education or retirement timelines is enough.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-slateBg overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-heading font-semibold text-navy text-sm sm:text-base focus:outline-none">
+                <span>How does InfinikMark work with PNB MetLife India?</span>
+                <svg class="faq-chevron w-5 h-5 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                InfinikMark operates in tie-up with PNB MetLife India Insurance Co. Ltd., enabling us to offer trusted life protection, child education, long-term savings, and retirement solutions backed by dedicated personal service and annual reviews.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-slate-200 bg-slateBg overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-heading font-semibold text-navy text-sm sm:text-base focus:outline-none">
+                <span>Do you handle 2, 3 &amp; 4 wheeler motor insurance renewals and add-ons?</span>
+                <svg class="faq-chevron w-5 h-5 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Yes! We assist with hassle-free renewals and new policies for 2-wheelers (bikes &amp; scooters), 3-wheelers (auto &amp; commercial), and 4-wheelers (private &amp; commercial cars), including Third-Party, Own Damage, Zero Depreciation, Roadside Assistance, and NCB Protection add-ons.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== GLOBAL PROFESSIONAL FOOTER ==================== -->
+  <footer class="bg-navy-dark text-slate-300 pt-14 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Overview -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-light border border-gold/40 flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg font-heading font-bold text-white leading-none">InfinikMark</span>
+              <span class="block text-[11px] uppercase tracking-widest text-gold-light font-semibold mt-1">360° Financial Solutions</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Founded by Kuldeep Singh in tie-up with PNB MetLife India Insurance Co. Ltd.—helping Indian families protect today and secure every milestone tomorrow.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="text-xs font-heading font-bold uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-gold-light transition-colors">Home</button></li>
+            <li><button type="button" onclick="navigateTo('home', { section: 'services' })" class="hover:text-gold-light transition-colors">4 Core Pillars</button></li>
+            <li><button type="button" onclick="navigateTo('home', { section: 'estimator' })" class="hover:text-gold-light transition-colors">360° Estimator</button></li>
+            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-gold-light transition-colors">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Exact Contact Details -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-xs font-heading font-bold uppercase tracking-wider text-white">Contact Details</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><span class="text-gold-light font-semibold">Phone:</span> <a href="tel:+917021682136/ 9022546202" class="hover:text-white transition-colors">+91 70216 82136/ 902254 6202</a></li>
+            <li><span class="text-gold-light font-semibold">Email:</span> <a href="mailto:infinikmark@gmail.com" class="hover:text-white transition-colors">infinikmark@gmail.com</a></li>
+            <li><span class="text-gold-light font-semibold">Office:</span> Shop No-7, Urvashi Appartment, Manchubhai Road, Near Subway, Malad East, Mumbai (MH)-400097</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Compliance Disclaimer -->
+      <div class="pt-7 space-y-3">
+        <p class="text-xs text-slate-400 leading-relaxed">
+          <strong>Disclaimer:</strong> InfinikMark (360° Financial Solutions) provides life &amp; wealth advisory services in association with PNB MetLife India Insurance Co. Ltd., alongside general motor insurance assistance for 2, 3 &amp; 4 wheelers. All estimator outputs on this website are for illustrative planning purposes only. Plan benefits, coverage, returns, and tax advantages are subject to respective policy terms, IRDAI guidelines, underwriting norms, and prevailing Indian tax laws, which are subject to change. Please read the respective policy brochure carefully before concluding a sale.
+        </p>
+        <p class="text-xs text-slate-500">
+          &copy; <span id="currentYear"></span> InfinikMark — 360° Financial Solutions. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== GLOBAL FLOATING WHATSAPP BUTTON ==================== -->
+  <a
+    href="https://wa.me/917021682136?text=Hi%20Kuldeep%2C%20I%20visited%20the%20InfinikMark%20website%20and%20would%20like%20to%20book%20a%20Free%20360%C2%B0%20Financial%20Review."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
+  >
+    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+    </svg>
+    <span class="hidden sm:inline font-semibold text-sm pr-1">WhatsApp Us</span>
+  </a>
+
+  <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-navy text-white px-5 py-3 rounded-xl shadow-2xl border border-gold/40 text-sm font-medium flex items-center gap-2">
+    <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Done!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '917021682136';
+    const CONTACT_EMAIL = 'infinikmark@gmail.com';
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // ---------- 1. Client-Side Multi-Page View Switching ----------
+    const viewHome = document.getElementById('view-home');
+    const viewContact = document.getElementById('view-contact');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveNav(activeKey) {
+      navLinks.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-nav') === activeKey;
+        btn.classList.toggle('text-navy', isMatch);
+        btn.classList.toggle('font-bold', isMatch);
+        btn.classList.toggle('border-b-2', isMatch);
+        btn.classList.toggle('border-gold', isMatch);
+      });
+    }
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function navigateTo(viewName, options = {}) {
+      const { section = null, goal = null, notes = null } = options;
+
+      if (viewName === 'contact') {
+        viewHome.classList.add('hidden');
+        viewContact.classList.remove('hidden');
+        updateActiveNav('contact');
+
+        // Ensure form is visible if previously submitted
+        document.getElementById('contactForm').classList.remove('hidden');
+        document.getElementById('confirmationPanel').classList.add('hidden');
+
+        if (goal) {
+          const goalSelect = document.getElementById('primaryGoal');
+          if (goalSelect) {
+            goalSelect.value = goal;
+            toggleMotorDetails();
+          }
+        }
+        if (notes) {
+          const notesField = document.getElementById('notes');
+          if (notesField) notesField.value = notes;
+        }
+
+        if (section) {
+          setTimeout(() => scrollToSection(section), 60);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        viewContact.classList.add('hidden');
+        viewHome.classList.remove('hidden');
+        updateActiveNav(section || 'home');
+
+        if (section) {
+          setTimeout(() => scrollToSection(section), 60);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    // Set initial active nav state
+    updateActiveNav('home');
+
+    // ---------- 2. Mobile Navigation Toggle ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      const shouldShow = forceClose ? false : isHidden;
+      mobileMenu.classList.toggle('hidden', !shouldShow);
+      menuIconOpen.classList.toggle('hidden', shouldShow);
+      menuIconClose.classList.toggle('hidden', !shouldShow);
+      mobileMenuBtn.setAttribute('aria-expanded', String(shouldShow));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+    // ---------- 3. Hero Interactive 360° Protection Overview ----------
+    const shieldData = {
+      protection: {
+        risk: 'Sudden loss of income or financial shock leaving dependents vulnerable.',
+        solution: 'Term and life protection safety net covering lifestyle, loans, and daily expenses.',
+        cta: 'Plan Family Protection',
+        goal: 'Family Protection'
+      },
+      education: {
+        risk: 'Rising domestic and global education inflation derailing career dreams.',
+        solution: 'Structured, goal-linked education funds timed to mature right when fees are due.',
+        cta: 'Plan Child Education',
+        goal: 'Child Education'
+      },
+      savings: {
+        risk: 'Idle savings losing value to inflation or getting spent on unplanned expenses.',
+        solution: 'Disciplined, tax-efficient wealth creation for home, business, or legacy milestones.',
+        cta: 'Start Long-Term Savings',
+        goal: 'Long-Term Savings'
+      },
+      retirement: {
+        risk: 'Outliving savings or depending on others during non-earning years.',
+        solution: 'Predictable post-retirement income streams to preserve independence and lifestyle.',
+        cta: 'Plan Your Retirement',
+        goal: 'Retirement Plan'
+      },
+      motor: {
+        risk: 'Accidents, theft, or mandatory third-party legal liabilities on the road.',
+        solution: 'Comprehensive & Third-Party cover for 2, 3 & 4 wheelers with Zero Dep, Roadside Assistance & NCB Protection.',
+        cta: 'Get Motor Insurance Quote',
+        goal: 'Motor Insurance (2, 3 & 4 Wheeler)'
+      }
+    };
+
+    const shieldButtons = document.querySelectorAll('.shield-btn');
+    shieldButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-shield');
+        const info = shieldData[key];
+        if (!info) return;
+
+        shieldButtons.forEach((b) => {
+          const isMotorBtn = b.getAttribute('data-shield') === 'motor';
+          b.className = `shield-btn ${isMotorBtn ? 'col-span-2 flex items-center justify-between' : ''} text-left p-3 rounded-2xl border transition-all bg-white/5 text-white border-white/15 hover:bg-white/15`;
+        });
+        const isCurrentMotor = key === 'motor';
+        btn.className = `shield-btn ${isCurrentMotor ? 'col-span-2 flex items-center justify-between' : ''} text-left p-3 rounded-2xl border transition-all bg-gold text-navy border-gold font-semibold shadow-md`;
+
+        document.getElementById('shieldRiskText').textContent = info.risk;
+        document.getElementById('shieldSolutionText').textContent = info.solution;
+        document.getElementById('shieldCtaText').textContent = info.cta;
+        document.getElementById('shieldActionBtn').setAttribute(
+          'onclick',
+          `navigateTo('contact', { goal: '${info.goal}', section: 'booking-form' })`
+        );
+      });
+    });
+
+    // ---------- 4. Interactive 360° Financial Estimator ----------
+    function formatLakhsOrCrores(lakhs) {
+      if (lakhs >= 100) {
+        return `₹${(lakhs / 100).toFixed(2)} Cr`;
+      }
+      return `₹${lakhs.toFixed(lakhs % 1 === 0 ? 0 : 2)} Lakhs`;
+    }
+
+    function formatINR(amount) {
+      return '₹' + Math.round(amount).toLocaleString('en-IN');
+    }
+
+    const calcTabs = document.querySelectorAll('.calc-tab');
+    const calcPanels = document.querySelectorAll('.calc-panel');
+
+    calcTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-tab');
+        calcTabs.forEach((t) => {
+          t.className = 'calc-tab py-3.5 px-4 rounded-2xl text-sm font-semibold transition-all text-slate-200 hover:bg-white/10';
+        });
+        tab.className = 'calc-tab py-3.5 px-4 rounded-2xl text-sm font-semibold transition-all bg-gold text-navy shadow-md';
+
+        calcPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== targetId);
+        });
+      });
+    });
+
+    const estimatorSummaries = {
+      protection: '',
+      education: '',
+      savings: ''
+    };
+
+    // Tab 1: Family Protection Cover
+    const protIncome = document.getElementById('protIncome');
+    const protLoans = document.getElementById('protLoans');
+    const protDependents = document.getElementById('protDependents');
+
+    function updateProtectionEstimator() {
+      const inc = parseFloat(protIncome.value);
+      const loans = parseFloat(protLoans.value);
+      const deps = parseInt(protDependents.value, 10);
+
+      const minMultiplier = 10 + Math.max(0, deps - 2);
+      const maxMultiplier = minMultiplier + 5;
+      const minCover = (inc * minMultiplier) + loans;
+      const maxCover = (inc * maxMultiplier) + loans;
+
+      document.getElementById('protIncomeVal').textContent = formatLakhsOrCrores(inc);
+      document.getElementById('protLoansVal').textContent = formatLakhsOrCrores(loans);
+      document.getElementById('protDependentsVal').textContent = `${deps} ${deps === 1 ? 'Dependent' : 'Dependents'}`;
+      document.getElementById('protRangeOut').textContent = `${formatLakhsOrCrores(minCover)} – ${formatLakhsOrCrores(maxCover)}`;
+
+      estimatorSummaries.protection = `Family Protection Estimate — Income: ${formatLakhsOrCrores(inc)}, Loans: ${formatLakhsOrCrores(loans)}, Dependents: ${deps} => Recommended Cover Range: ${formatLakhsOrCrores(minCover)} – ${formatLakhsOrCrores(maxCover)}.`;
+    }
+    [protIncome, protLoans, protDependents].forEach((el) => el.addEventListener('input', updateProtectionEstimator));
+
+    // Tab 2: Child Education Corpus
+    const eduChildAge = document.getElementById('eduChildAge');
+    const eduTargetAge = document.getElementById('eduTargetAge');
+    const eduCost = document.getElementById('eduCost');
+    const eduInflation = document.getElementById('eduInflation');
+
+    function updateEducationEstimator() {
+      const childAge = parseInt(eduChildAge.value, 10);
+      let targetAge = parseInt(eduTargetAge.value, 10);
+      if (targetAge <= childAge) {
+        targetAge = Math.min(24, childAge + 1);
+        eduTargetAge.value = targetAge;
+      }
+
+      const years = Math.max(1, targetAge - childAge);
+      const costLakhs = parseFloat(eduCost.value);
+      const inf = parseFloat(eduInflation.value) / 100;
+
+      const futureLakhs = costLakhs * Math.pow(1 + inf, years);
+      const futureRupees = futureLakhs * 100000;
+      const r = 0.10 / 12;
+      const n = years * 12;
+      const monthlySip = (futureRupees * r) / (Math.pow(1 + r, n) - 1);
+
+      document.getElementById('eduChildAgeVal').textContent = `${childAge} Yrs`;
+      document.getElementById('eduTargetAgeVal').textContent = `${targetAge} Yrs`;
+      document.getElementById('eduCostVal').textContent = formatLakhsOrCrores(costLakhs);
+      document.getElementById('eduInflationVal').textContent = `${eduInflation.value}% p.a.`;
+      document.getElementById('eduHorizonLbl').textContent = years;
+      document.getElementById('eduFutureOut').textContent = formatLakhsOrCrores(futureLakhs);
+      document.getElementById('eduSipOut').textContent = `${formatINR(monthlySip)} / mo`;
+
+      estimatorSummaries.education = `Child Education Estimate — Child Age: ${childAge}, Target Age: ${targetAge} (${years} yrs), Current Cost: ${formatLakhsOrCrores(costLakhs)}, Inflation: ${eduInflation.value}% => Future Cost: ${formatLakhsOrCrores(futureLakhs)}, Monthly Savings: ${formatINR(monthlySip)}/mo.`;
+    }
+    [eduChildAge, eduTargetAge, eduCost, eduInflation].forEach((el) => el.addEventListener('input', updateEducationEstimator));
+
+    // Tab 3: Retirement & Long-Term Savings
+    const savMonthly = document.getElementById('savMonthly');
+    const savYears = document.getElementById('savYears');
+    const savReturn = document.getElementById('savReturn');
+
+    function updateSavingsEstimator() {
+      const monthly = parseFloat(savMonthly.value);
+      const years = parseInt(savYears.value, 10);
+      const annualRate = parseFloat(savReturn.value) / 100;
+
+      const r = annualRate / 12;
+      const n = years * 12;
+      const totalInvested = monthly * n;
+      const projectedCorpus = monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      const wealthGained = Math.max(0, projectedCorpus - totalInvested);
+
+      document.getElementById('savMonthlyVal').textContent = `${formatINR(monthly)} / mo`;
+      document.getElementById('savYearsVal').textContent = `${years} Years`;
+      document.getElementById('savReturnVal').textContent = `${savReturn.value}% p.a.`;
+      document.getElementById('savInvestedOut').textContent = formatLakhsOrCrores(totalInvested / 100000);
+      document.getElementById('savGainOut').textContent = formatLakhsOrCrores(wealthGained / 100000);
+      document.getElementById('savCorpusOut').textContent = formatLakhsOrCrores(projectedCorpus / 100000);
+
+      estimatorSummaries.savings = `Long-Term Savings / Retirement Estimate — Monthly Investment: ${formatINR(monthly)}, Horizon: ${years} yrs, Expected Return: ${savReturn.value}% => Total Invested: ${formatLakhsOrCrores(totalInvested / 100000)}, Projected Corpus: ${formatLakhsOrCrores(projectedCorpus / 100000)}.`;
+    }
+    [savMonthly, savYears, savReturn].forEach((el) => el.addEventListener('input', updateSavingsEstimator));
+
+    function discussEstimator(type) {
+      const goalMap = {
+        protection: 'Family Protection',
+        education: 'Child Education',
+        savings: 'Long-Term Savings'
+      };
+      navigateTo('contact', {
+        goal: goalMap[type],
+        notes: estimatorSummaries[type],
+        section: 'booking-form'
+      });
+    }
+
+    // Initialize all 3 estimators on load
+    updateProtectionEstimator();
+    updateEducationEstimator();
+    updateSavingsEstimator();
+
+    // ---------- 5. Toast Notification & One-Click Clipboard Copy ----------
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Please copy manually: ' + text);
+      }
+    }
+
+    // ---------- 6. Contact Form Validation & WhatsApp/Email Handoff ----------
+    const contactForm = document.getElementById('contactForm');
+    const confirmationPanel = document.getElementById('confirmationPanel');
+    const inquirySummary = document.getElementById('inquirySummary');
+    const waSubmitBtn = document.getElementById('waSubmitBtn');
+    const emailSubmitBtn = document.getElementById('emailSubmitBtn');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const mobileInput = document.getElementById('mobileNumber');
+    const primaryGoalSelect = document.getElementById('primaryGoal');
+    const motorDetailsBlock = document.getElementById('motorDetailsBlock');
+
+    function toggleMotorDetails() {
+      const isMotor = primaryGoalSelect.value === 'Motor Insurance (2, 3 & 4 Wheeler)';
+      motorDetailsBlock.classList.toggle('hidden', !isMotor);
+    }
+    primaryGoalSelect.addEventListener('change', toggleMotorDetails);
+
+    mobileInput.addEventListener('input', () => {
+      mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const mobile = mobileInput.value.trim();
+      const email = document.getElementById('emailAddress').value.trim();
+      const ageGroup = document.getElementById('ageGroup').value;
+      const goal = primaryGoalSelect.value;
+      const isMotor = goal === 'Motor Insurance (2, 3 & 4 Wheeler)';
+      const vehicleType = document.getElementById('vehicleType').value;
+      const motorRequirement = document.getElementById('motorRequirement').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const nameError = document.getElementById('nameError');
+      const mobileError = document.getElementById('mobileError');
+      const emailError = document.getElementById('emailError');
+
+      let isValid = true;
+
+      if (fullName.length < 2) {
+        nameError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        nameError.classList.add('hidden');
+      }
+
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        mobileError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        mobileError.classList.add('hidden');
+      }
+
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        emailError.classList.add('hidden');
+      }
+
+      if (!isValid) return;
+
+      inquirySummary.innerHTML = `
+        <div class="flex justify-between gap-4 border-b border-slate-200 pb-2"><span class="text-slate-500">Name:</span><span class="font-semibold text-navy text-right">${escapeHtml(fullName)}</span></div>
+        <div class="flex justify-between gap-4 border-b border-slate-200 pb-2"><span class="text-slate-500">Mobile:</span><span class="font-semibold text-navy text-right">+91 ${escapeHtml(mobile)}</span></div>
+        ${email ? `<div class="flex justify-between gap-4 border-b border-slate-200 pb-2"><span class="text-slate-500">Email:</span><span class="font-semibold text-navy text-right break-all">${escapeHtml(email)}</span></div>` : ''}
+        <div class="flex justify-between gap-4 border-b border-slate-200 pb-2"><span class="text-slate-500">Age Group:</span><span class="font-semibold text-navy text-right">${escapeHtml(ageGroup)}</span></div>
+        <div class="flex justify-between gap-4 ${(isMotor || notes) ? 'border-b border-slate-200 pb-2' : ''}"><span class="text-slate-500">Primary Goal:</span><span class="font-semibold text-emeraldAccent text-right">${escapeHtml(goal)}</span></div>
+        ${isMotor ? `
+        <div class="flex justify-between gap-4 border-b border-slate-200 pb-2"><span class="text-slate-500">Vehicle Type:</span><span class="font-semibold text-navy text-right">${escapeHtml(vehicleType)}</span></div>
+        <div class="flex justify-between gap-4 ${notes ? 'border-b border-slate-200 pb-2' : ''}"><span class="text-slate-500">Motor Requirement:</span><span class="font-semibold text-navy text-right">${escapeHtml(motorRequirement)}</span></div>
+        ` : ''}
+        ${notes ? `<div class="pt-1"><span class="block text-slate-500 mb-1">Notes / Estimator Summary:</span><p class="text-navy text-xs leading-relaxed">${escapeHtml(notes)}</p></div>` : ''}
+      `;
+
+      const formattedText = [
+        `Hi Kuldeep, I visited the InfinikMark website and would like to book a Free 360° Financial Review.`,
+        `• Name: ${fullName}`,
+        `• Mobile: +91 ${mobile}`,
+        email ? `• Email: ${email}` : '',
+        `• Age Group: ${ageGroup}`,
+        `• Primary Goal: ${goal}`,
+        isMotor ? `• Vehicle Type: ${vehicleType}` : '',
+        isMotor ? `• Motor Requirement: ${motorRequirement}` : '',
+        notes ? `• Notes: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      waSubmitBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedText)}`;
+      const mailSubject = `360° Financial Review Request — ${fullName} (${goal})`;
+      emailSubmitBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(formattedText)}`;
+
+      contactForm.classList.add('hidden');
+      confirmationPanel.classList.remove('hidden');
+      showToast('Review request ready to send!');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      contactForm.reset();
+      toggleMotorDetails();
+      confirmationPanel.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // ---------- 7. Expandable FAQ Accordion ----------
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const trigger = item.querySelector('.faq-trigger');
+      const content = item.querySelector('.faq-content');
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        faqItems.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-content').classList.add('hidden');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          content.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
